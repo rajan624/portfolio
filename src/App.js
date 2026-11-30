@@ -1,49 +1,74 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
-import Footer from "./components/Footer";
-import Resume from "./components/Resume/ResumeNew";
+import React, { useCallback, useEffect, useState } from "react";
 import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
-import "./style.css";
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+  Nav,
+  Hero,
+  About,
+  Experience,
+  Work,
+  Projects,
+  Skills,
+  Education,
+  Contact,
+  Footer,
+} from "./components/Sections";
+import "./styles.css";
 
-function App() {
-  const [load, upadateLoad] = useState(true);
+export default function App() {
+  const [toast, setToast] = useState("");
 
+  const notify = useCallback((msg) => {
+    setToast(msg);
+    clearTimeout(notify.t);
+    notify.t = setTimeout(() => setToast(""), 1800);
+  }, []);
+
+  // Reveal-on-scroll
   useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
+    const els = document.querySelectorAll(".reveal");
+    const showAll = /[?&]static(=|&|$)/.test(window.location.search);
+    if (showAll || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-in");
+      else io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   return (
-    <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" exact element={<Home />} />
-          <Route path="/project" exact element={<Projects />} />
-          <Route path="/about" exact element={<About />} />
-          <Route path="/resume" exact element={<Resume />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-        <Footer />
+    <>
+      <a className="skip" href="#about">
+        Skip to content
+      </a>
+      <div className="bg-grid" aria-hidden="true" />
+      <Nav />
+      <main>
+        <Hero notify={notify} />
+        <About />
+        <Experience />
+        <Work />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact notify={notify} />
+      </main>
+      <Footer />
+      <div className={"toast mono" + (toast ? " is-on" : "")} role="status" aria-live="polite">
+        {toast}
       </div>
-    </Router>
+    </>
   );
 }
-
-export default App;
