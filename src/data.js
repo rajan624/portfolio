@@ -114,13 +114,6 @@ export const caseStudies = [
 
 export const projects = [
   {
-    title: "gitreset.dev",
-    desc: "A central hub for developer resources, tutorials and automated tools — designed, built and deployed end to end.",
-    stack: ["MERN", "Cloud Auth"],
-    live: "https://gitreset.dev",
-    featured: true,
-  },
-  {
     title: "CMS Web App",
     desc: "MERN content-management app with authentication and a fast editor for creating and managing blog posts.",
     stack: ["React", "Node", "Express", "MongoDB"],
