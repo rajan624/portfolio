@@ -11,7 +11,7 @@ const LOGS = [
   ["render.dashboard", "React", "60fps"],
   ["POST /api/orders", "DRF", "201"],
   ["query.inventory", "PostgreSQL", "12ms"],
-  ["llm.extract", "validator", "passed"],
+  ["retry.sync", "Celery", "done"],
   ["dispatch.state", "Redux", "ok"],
   ["socket.emit", "Node.js", "ok"],
   ["sync.items", "SAP", "200 OK"],
@@ -81,7 +81,7 @@ export default function HubGraph() {
   return (
     <div
       className="hub"
-      aria-label="Diagram: a full-stack core connected to five layers — Frontend (React, Redux), Backend (Django, Node.js), Database (PostgreSQL, MongoDB), Integrations (SAP, Zoho, Odoo, Stripe) and AI/LLM (Gemini, Ollama)"
+      aria-label="Diagram: a full-stack core connected to five layers — Frontend (React, Redux), Backend (Django, Node.js), Database (PostgreSQL, MongoDB), Integrations (SAP, Zoho, Odoo, Stripe) and DevOps (Docker, AWS, Celery, Redis)"
     >
       <svg viewBox={`-24 -24 ${SIZE + 48} ${SIZE + 48}`} role="img" aria-hidden="true">
         <circle cx={C} cy={C} r={R_OUT} className="hub-orbit" />

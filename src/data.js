@@ -2,15 +2,15 @@
 // Update this file to change anything on the site.
 
 export const profile = {
-  name: "Rajan Kumar",
+  name: "Rajan",
   short: "Rajan",
   role: "Full-Stack Software Developer",
   roles: [
     "Full-Stack Software Developer",
     "Python / Django Backend Engineer",
     "React / Redux Frontend Developer",
-    "AI & LLM Workflow Builder",
-    "ERP & Payment Integrations",
+    "ERP & Accounting Integrations",
+    "SQL Performance & Reporting",
   ],
   location: "New Delhi, India",
   years: "4+",
@@ -19,19 +19,18 @@ export const profile = {
   github: "https://github.com/rajan624",
   linkedin: "https://www.linkedin.com/in/rajan-kumar-4158211a0/",
   website: "https://gitreset.dev",
-  resume:
-    "https://drive.google.com/file/d/10mYquqNoCPHjINw5gfgW6I25xn6cKRjJ/view?usp=sharing",
+  resume: "/Rajan_FullStack_Resume.pdf",
   summary:
-    "Full-Stack Software Developer with 4+ years of production experience architecting scalable web platforms, high-throughput REST APIs, enterprise ERP integrations, and AI/LLM-powered automation workflows using Python, Django, Django REST Framework, ReactJS, React-Redux, Node.js, and SQL/NoSQL databases.",
+    "Full-Stack Software Developer with 4+ years of experience building web applications and REST APIs with Python, Django, Node.js and React. Experienced in integrating ERP and accounting systems (SAP, Odoo, QuickBooks, Zoho) for manufacturing software, with a focus on accurate data sync and fast reporting. Comfortable owning a feature from schema to API to UI.",
   pitch:
-    "I build products end to end — React front-ends people enjoy using, Django and Node.js APIs that scale, well-modelled SQL/NoSQL data, LLM-powered automation, and the ERP and payment integrations that tie it all together.",
+    "I build products end to end — React screens people use every day, Django and Node.js APIs behind them, well-modelled SQL/NoSQL data, and the ERP and accounting integrations that keep everything in sync.",
 };
 
 export const stats = [
   { value: "4+", label: "Years in production" },
-  { value: "7", label: "Enterprise & payment integrations" },
-  { value: "5,000+", label: "Active users served" },
-  { value: "2", label: "Product companies" },
+  { value: "~20k", label: "ERP records synced / day" },
+  { value: "6", label: "External systems integrated" },
+  { value: "12s → 2s", label: "Report load time" },
 ];
 
 // Hero diagram: five equal layers around a full-stack core,
@@ -41,7 +40,7 @@ export const stackLayers = [
   { title: "Backend", sub: "APIs & services", tools: ["Django", "Node.js"] },
   { title: "Database", sub: "SQL & NoSQL", tools: ["PostgreSQL", "MongoDB"] },
   { title: "Integrations", sub: "ERP & payments", tools: ["SAP · Zoho", "Odoo", "Stripe"] },
-  { title: "AI / LLM", sub: "automation", tools: ["Gemini", "Ollama"] },
+  { title: "DevOps", sub: "infra & jobs", tools: ["Docker", "AWS", "Celery · Redis"] },
 ];
 
 export const experience = [
@@ -52,12 +51,13 @@ export const experience = [
     period: "Nov 2023 – Present",
     location: "New Delhi, India",
     current: true,
-    tags: ["Python", "Django", "DRF", "React", "SQL", "ERP", "LLM"],
+    tags: ["Python", "Django", "DRF", "React", "PostgreSQL", "Celery", "ERP"],
     points: [
-      "Architected and scaled core Python/Django backend services and full-stack modules powering Production, Inventory, Planning, and Scheduling operations across multi-tenant workflows.",
-      "Engineered bi-directional enterprise integrations with SAP, Zoho, QuickBooks, Odoo, Tally, and E-way Bill APIs, automating cross-system data sync and eliminating manual reconciliation.",
-      "Designed resilient REST API contracts, idempotent sync handlers, and AI/LLM-assisted workflow automation routines with strict validation layers to ensure high data integrity.",
-      "Optimized complex SQL queries, indexing strategies, and backend execution paths to improve system responsiveness and daily operational reporting.",
+      "Built and maintain two-way sync between ManufApp and 6 external systems (SAP, Odoo, QuickBooks, Zoho, Tally, E-way Bill), syncing ~20,000 records/day of inventory, ledger and invoice data.",
+      "Replaced manual data entry between ManufApp and client ERPs, cutting reconciliation work from ~10 hrs to under 1 hr per client per week.",
+      "Made sync handlers idempotent with retry and validation checks, reducing duplicate or failed ERP entries by ~80%.",
+      "Rewrote slow SQL queries and added indexes for production and inventory reports, bringing load time from ~12s to ~2s.",
+      "Built Django REST APIs and React screens for the Production, Inventory, Planning and Scheduling modules, used by 500+ daily users.",
     ],
   },
   {
@@ -68,10 +68,10 @@ export const experience = [
     location: "Bengaluru, India",
     tags: ["React", "Redux", "Node.js", "Stripe", "DRF", "MongoDB", "RBAC"],
     points: [
-      "Architected and launched a full-stack job portal using ReactJS, Node.js, and Stripe payment integration, scaling reliably to support 5,000+ active users.",
-      "Engineered modular, responsive e-commerce storefronts using ReactJS and React-Redux, streamlining product discovery, cart state, and checkout flows.",
-      "Automated internal CRM pipelines using Django REST Framework with fine-grained Role-Based Access Control (RBAC) across relational SQL and MongoDB data stores.",
-      "Established reusable frontend component patterns and standardized REST API error handling to accelerate feature delivery across web applications.",
+      "Built a full-stack job portal using ReactJS, Node.js and Stripe payment integration, growing to 5,000+ active users.",
+      "Built responsive e-commerce storefronts using ReactJS and React-Redux, covering product listing, cart and checkout flows.",
+      "Built internal CRM automation APIs using Django REST Framework with Role-Based Access Control (RBAC) over SQL and MongoDB.",
+      "Created reusable frontend components and standardized REST API error handling to cut the time to build new screens by ~30%.",
     ],
   },
 ];
@@ -82,23 +82,24 @@ export const caseStudies = [
     title: "ERP Sync Engine",
     org: "ManufApp",
     blurb:
-      "Bi-directional sync layer between a manufacturing platform and SAP, Zoho, QuickBooks, Odoo, Tally and the E-way Bill system — idempotent handlers, strict validation, no more manual reconciliation.",
-    stack: ["Django", "DRF", "Celery", "SQL", "REST"],
-    metric: "6 ERPs",
+      "Two-way sync between a manufacturing platform and SAP, Odoo, QuickBooks, Zoho, Tally and E-way Bill — ~20,000 inventory, ledger and invoice records a day, with idempotent handlers, retries and validation that cut duplicate or failed entries by ~80%.",
+    stack: ["Django", "DRF", "Celery", "PostgreSQL", "REST"],
+    metric: "~20k records/day",
+    flow: true,
   },
   {
-    title: "AI Workflow Automation",
+    title: "Fast Production Reports",
     org: "ManufApp",
     blurb:
-      "LLM-assisted routines that automate planning and data-entry workflows, wrapped in validation layers so model output never compromises data integrity.",
-    stack: ["Python", "LLM APIs", "Prompt Eng."],
-    metric: "LLM + guardrails",
+      "Rewrote slow SQL queries and added the right indexes behind production and inventory reports, and built the Django APIs and React screens for Production, Inventory, Planning and Scheduling used by 500+ people daily.",
+    stack: ["PostgreSQL", "SQL", "Django", "React"],
+    metric: "12s → 2s",
   },
   {
     title: "Job Portal with Payments",
     org: "Krishworks",
     blurb:
-      "Full-stack job portal with Stripe subscriptions, SEO-friendly pages and a React front-end, scaled reliably for an active user base.",
+      "Full-stack job portal with Stripe payments and a React front-end, built on Node.js and grown to 5,000+ active users.",
     stack: ["React", "Node.js", "Stripe", "MongoDB"],
     metric: "5,000+ users",
   },
@@ -106,9 +107,9 @@ export const caseStudies = [
     title: "CRM Automation with RBAC",
     org: "Krishworks",
     blurb:
-      "Internal CRM pipelines on Django REST Framework with fine-grained role-based access control across SQL and MongoDB stores.",
+      "Internal CRM automation APIs on Django REST Framework with role-based access control over SQL and MongoDB.",
     stack: ["DRF", "RBAC", "PostgreSQL", "MongoDB"],
-    metric: "Fine-grained RBAC",
+    metric: "Role-based access",
   },
 ];
 
@@ -173,42 +174,42 @@ export const projects = [
 export const skills = [
   {
     group: "Languages & Core CS",
-    items: ["Python", "JavaScript (ES6+)", "Java", "SQL", "HTML5", "CSS3", "Data Structures & Algorithms", "OOP"],
+    items: ["Python", "JavaScript (ES6+)", "Java", "SQL", "HTML5", "CSS3", "Data Structures & Algorithms", "OOP", "System Design basics"],
   },
   {
     group: "Backend",
-    items: ["Django", "Django REST Framework", "Node.js", "Express.js", "RESTful APIs", "Celery", "RBAC"],
+    items: ["Django", "Django REST Framework", "Node.js", "Express.js", "RESTful APIs", "Celery", "Webhooks", "RBAC"],
   },
   {
-    group: "ERP & Payments",
+    group: "ERP & Integrations",
     items: ["SAP", "Zoho", "QuickBooks", "Odoo", "Tally", "E-way Bill", "Stripe"],
   },
   {
     group: "Frontend",
-    items: ["ReactJS", "React-Redux", "Responsive UI", "Component Architecture"],
+    items: ["ReactJS", "React-Redux", "Responsive UI", "Reusable Components"],
   },
   {
     group: "Databases",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Query Optimization", "Indexing"],
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Redis", "Query Optimization", "Indexing"],
   },
   {
-    group: "AI & Tools",
-    items: ["LLM API Workflows", "Prompt Engineering", "Gemini", "Ollama", "Workflow Automation", "Git", "VS Code"],
+    group: "DevOps & Tools",
+    items: ["Docker", "AWS (EC2, S3)", "GitHub Actions (CI)", "Git", "Linux", "VS Code"],
   },
 ];
 
 export const strengths = [
   {
     title: "End-to-end ownership",
-    text: "From relational and document schema design, through Django / Node.js APIs, to responsive React interfaces.",
+    text: "Comfortable owning a feature from schema to API to UI — SQL/MongoDB models, Django / Node.js APIs and React screens.",
   },
   {
     title: "Integrations that don't break",
-    text: "Production integrations across SAP, Zoho, QuickBooks, Odoo, Tally, E-way Bill and Stripe with fault-tolerant recovery.",
+    text: "Two-way sync with SAP, Odoo, QuickBooks, Zoho, Tally and E-way Bill, made idempotent with retries and validation checks.",
   },
   {
-    title: "AI with guardrails",
-    text: "Practical LLM API workflows for automation, backed by solid DSA, OOP and RBAC security fundamentals.",
+    title: "Fast, accurate reporting",
+    text: "Query rewrites and indexing that took production and inventory reports from ~12s to ~2s.",
   },
 ];
 
@@ -216,17 +217,17 @@ export const education = [
   {
     degree: "Master of Computer Applications (MCA)",
     school: "Jamia Millia Islamia (Central University), New Delhi",
-    period: "2019 – 2022",
+    period: "Jul 2019 – Jun 2022",
   },
   {
     degree: "PG Diploma, Computer Hardware & Networking",
     school: "Govt. Polytechnic Kanpur",
-    period: "2017 – 2018",
+    period: "Jul 2017 – Jun 2018",
   },
   {
     degree: "B.Sc. (Mathematics)",
     school: "National Post Graduate College, Mainpuri, UP",
-    period: "2013 – 2016",
+    period: "Jul 2013 – Jun 2016",
   },
 ];
 

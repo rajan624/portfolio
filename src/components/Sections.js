@@ -147,9 +147,9 @@ export function About() {
           <div className="about-text reveal">
             <p className="lead">{profile.summary}</p>
             <p>
-              Right now at <strong>ManufApp</strong>, I own the Django services behind Production, Inventory,
-              Planning and Scheduling — and the integration layer that keeps them in sync with SAP, Zoho,
-              QuickBooks, Odoo, Tally and the E-way Bill system. Before that, at <strong>Krishworks</strong>, I
+              Right now at <strong>ManufApp</strong>, I build the Django APIs and React screens behind Production,
+              Inventory, Planning and Scheduling, used by 500+ people a day — and the two-way sync that keeps
+              them in step with SAP, Zoho, QuickBooks, Odoo, Tally and the E-way Bill system. Before that, at <strong>Krishworks</strong>, I
               shipped a job portal with Stripe payments, React storefronts and an RBAC-secured CRM.
             </p>
           </div>
@@ -220,6 +220,44 @@ export function Experience() {
   );
 }
 
+const SYNC_TARGETS = ["SAP", "Odoo", "QuickBooks", "Zoho", "Tally", "E-way Bill"];
+
+function SyncFlow() {
+  return (
+    <div
+      className="flow"
+      role="img"
+      aria-label="Two-way sync: ManufApp inventory, ledger and invoice data passes through an idempotent sync handler with retries and validation, to and from SAP, Odoo, QuickBooks, Zoho, Tally and E-way Bill — about 20,000 records a day."
+    >
+      <div className="flow-node">
+        <span className="flow-title">ManufApp</span>
+        <span className="flow-sub mono">inventory · ledger · invoices</span>
+      </div>
+      <div className="flow-edge mono" aria-hidden="true">
+        <span className="flow-arrow">⇄</span>
+        <span className="flow-rate">~20k / day</span>
+      </div>
+      <div className="flow-node flow-node--core">
+        <span className="flow-title">Sync handler</span>
+        <ul className="flow-checks mono">
+          <li>idempotent</li>
+          <li>retry</li>
+          <li>validation</li>
+        </ul>
+      </div>
+      <div className="flow-edge mono" aria-hidden="true">
+        <span className="flow-arrow">⇄</span>
+        <span className="flow-rate">−80% failures</span>
+      </div>
+      <ul className="flow-targets mono">
+        {SYNC_TARGETS.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Work() {
   return (
     <section id="work" className="section">
@@ -227,13 +265,14 @@ export function Work() {
         <SectionHead index="03" kicker="selected work" title={<>Things running in <em>production</em>.</>} />
         <div className="cases">
           {caseStudies.map((c, i) => (
-            <article key={c.title} className="case reveal">
+            <article key={c.title} className={"case reveal" + (c.flow ? " case--wide" : "")}>
               <div className="case-top mono">
                 <span className="dim">{String(i + 1).padStart(2, "0")}</span>
                 <span className="case-org">{c.org}</span>
               </div>
               <h3>{c.title}</h3>
               <p>{c.blurb}</p>
+              {c.flow && <SyncFlow />}
               <div className="case-foot">
                 <div className="tags">
                   {c.stack.map((s) => (
