@@ -20,6 +20,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/rajan-kumar-4158211a0/",
   website: "https://gitreset.dev",
   resume: "/Rajan_FullStack_Resume.pdf",
+  resumeBackend: "/Rajan_Backend_Resume.pdf",
   summary:
     "Full-Stack Software Developer with 4+ years of experience building web applications and REST APIs with Python, Django, Node.js and React. Experienced in integrating ERP and accounting systems (SAP, Odoo, QuickBooks, Zoho) for manufacturing software, with a focus on accurate data sync and fast reporting. Comfortable owning a feature from schema to API to UI.",
   pitch:

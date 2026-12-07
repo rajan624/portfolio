@@ -412,7 +412,10 @@ export function Contact({ notify }) {
                 <FiCopy /> Copy email
               </button>
               <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">
-                <FiDownload /> Resume
+                <FiDownload /> Full-stack resume
+              </a>
+              <a className="btn" href={profile.resumeBackend} target="_blank" rel="noreferrer">
+                <FiDownload /> Backend resume
               </a>
             </div>
           </div>
