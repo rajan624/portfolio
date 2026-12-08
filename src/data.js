@@ -116,6 +116,27 @@ export const caseStudies = [
 
 export const projects = [
   {
+    title: "SeatRush",
+    desc: "Flash-sale seat booking backend with 5-minute holds, idempotent payments, a live WebSocket seat map and rule-based bot detection explained by Gemini. Load test, 1,000 users on 50 seats: 50 sold, 0 double bookings. Demo may take a minute to wake.",
+    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Redis", "WebSockets", "Gemini", "Docker", "GitHub Actions"],
+    live: "https://seatrush-e0lz.onrender.com",
+    code: "https://github.com/rajan624/seatrush",
+  },
+  {
+    title: "AI Mock Interviewer",
+    desc: "Voice mock interview of 10 to 45 minutes with a 3D interviewer: intro, resume and core-subject questions, follow-ups and a scorecard. Demo may take a minute to wake.",
+    stack: ["Python", "FastAPI", "WebSockets", "Gemini Live", "JWT"],
+    live: "https://ai-mock-interviewer-egfo.onrender.com",
+    code: "https://github.com/rajan624/ai-mock-interviewer",
+  },
+  {
+    title: "API Time Machine",
+    desc: "Records real API traffic, replays it against a new API version and explains response diffs and breaking changes; the demo caught 5/5. Demo may take a minute to wake.",
+    stack: ["Python", "FastAPI", "Celery", "Redis", "PostgreSQL", "Gemini"],
+    live: "https://api-time-machine-mt2a.onrender.com/docs",
+    code: "https://github.com/rajan624/api-time-machine",
+  },
+  {
     title: "CMS Web App",
     desc: "MERN content-management app with authentication and a fast editor for creating and managing blog posts.",
     stack: ["React", "Node", "Express", "MongoDB"],
